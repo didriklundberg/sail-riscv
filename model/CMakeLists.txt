@@ -601,10 +601,10 @@ foreach (xlen IN ITEMS 32 64)
           "${CMAKE_SOURCE_DIR}/handwritten_support/riscv_extras_fdext.lem"
         VERBATIM
         OUTPUT
-          "${CMAKE_BINARY_DIR}/hol4/${arch}/${arch}Script.thy"
-          "${CMAKE_BINARY_DIR}/hol4/${arch}/${arch}_typesScript.thy"
-          "${CMAKE_BINARY_DIR}/hol4/${arch}/riscv_extrasScript.thy"
-          "${CMAKE_BINARY_DIR}/hol4/${arch}/riscv_extras_fdextScript.thy"
+          "${CMAKE_BINARY_DIR}/hol4/${arch}/${arch}Script.sml"
+          "${CMAKE_BINARY_DIR}/hol4/${arch}/${arch}_typesScript.sml"
+          "${CMAKE_BINARY_DIR}/hol4/${arch}/riscv_extrasScript.sml"
+          "${CMAKE_BINARY_DIR}/hol4/${arch}/riscv_extras_fdextScript.sml"
         COMMENT "Building HOL4 definitions from Lem definitions (${arch})"
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
         COMMAND
@@ -613,10 +613,11 @@ foreach (xlen IN ITEMS 32 64)
             -hol
             -outdir ${CMAKE_BINARY_DIR}/hol4/${arch}
             -lib Sail=${sail_dir}/lib/hol
+            -lib Sail=${sail_dir}/src/gen_lib
             ${CMAKE_SOURCE_DIR}/handwritten_support/riscv_extras.lem
             ${CMAKE_SOURCE_DIR}/handwritten_support/riscv_extras_fdext.lem
             ${arch}_types.lem
             ${arch}.lem
     )
-    add_custom_target(generated_hol4_${arch} DEPENDS "${CMAKE_BINARY_DIR}/hol4/${arch}/${arch}Script.thy")
+    add_custom_target(generated_hol4_${arch} DEPENDS "${CMAKE_BINARY_DIR}/hol4/${arch}/${arch}Script.sml")
 endforeach()
